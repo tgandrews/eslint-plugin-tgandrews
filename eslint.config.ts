@@ -5,4 +5,5 @@ export default [
   { ignores: ['dist/**'] },
   { files: ['**/*.ts'], languageOptions: { parser } },
   ...configs.recommended,
+  ...configs.testing,
 ];

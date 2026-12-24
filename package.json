@@ -1,26 +1,37 @@
 {
   "name": "eslint-plugin-tgandrews",
-  "version": "1.0.1",
-  "main": "lib/index.js",
+  "version": "2.0.0",
+  "description": "ESLint 9 and 10 flat config for separate exports",
+  "main": "dist/index.js",
+  "files": [
+    "dist"
+  ],
   "repository": "https://github.com/tgandrews/eslint-plugin-tgandrews",
-  "author": "Tom Andrews <git@tomandrews.co.uk>",
+  "author": "Tom Andza <git@tomandrews.co.uk>",
   "license": "MIT",
+  "packageManager": "pnpm@10.34.6",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
   "peerDependencies": {
-    "eslint": "2.x - 3.x"
+    "eslint": "^9.0.0 || ^10.0.0"
   },
   "devDependencies": {
-    "babel-cli": "^6.24.1",
-    "babel-core": "^6.24.1",
-    "babel-eslint": "^7.2.2",
-    "babel-preset-es2015-argon": "^0.1.0",
-    "eslint": "^3.19.0",
-    "mocha": "^3.2.0"
+    "@tsconfig/node20": "^20.1.11",
+    "@tsconfig/node26": "^26.0.2",
+    "@types/node": "^26.6.12",
+    "@typescript-eslint/parser": "8.71.1",
+    "eslint": "9.39.3",
+    "jiti": "^2.7.0",
+    "tsx": "^4.23.16",
+    "typescript": "6.0.3"
   },
   "scripts": {
-    "pretest": "yarn make",
-    "test": "mocha --compilers js:babel-core/register test/**/*.js",
-    "make": "babel src -d lib",
-    "tidy": "rm -rf lib",
-    "prepublish": "yarn tidy && yarn make"
-  }
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test-support eslint.config.ts --max-warnings=0",
+    "test": "tsx --test src/*.test.ts src/rules/*.test.ts",
+    "prepack": "npm run build"
+  },
+  "types": "dist/index.d.ts"
 }

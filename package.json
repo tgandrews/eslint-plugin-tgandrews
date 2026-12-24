@@ -1,7 +1,7 @@
 {
   "name": "eslint-plugin-tgandrews",
   "version": "2.0.0",
-  "description": "ESLint 9 and 10 flat config for separate exports",
+  "description": "ESLint flat configs for readable JavaScript, TypeScript, React and tests",
   "main": "dist/index.js",
   "files": [
     "dist"
@@ -19,9 +19,12 @@
   "devDependencies": {
     "@tsconfig/node20": "^20.1.11",
     "@tsconfig/node26": "^26.0.2",
+    "@types/estree": "^1.0.11",
     "@types/node": "^26.6.12",
+    "@typescript-eslint/eslint-plugin": "8.71.1",
     "@typescript-eslint/parser": "8.71.1",
     "eslint": "9.39.3",
+    "eslint-plugin-react-hooks": "7.1.1",
     "jiti": "^2.7.0",
     "tsx": "^4.23.16",
     "typescript": "6.0.3"
